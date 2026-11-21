@@ -7,36 +7,47 @@ on:
   pull_request:
     branches:
       - main
+  # once a week, to see early when a new version of a dependency breaks PILOT
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.11', '3.12']
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
-      - name: Set up Conda
-        uses: conda-incubator/setup-miniconda@v3
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
         with:
-          auto-activate-base: false  
-          miniforge-version: 4.10.3-0
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: setup.py
 
-      - name: Create and activate Conda environment
+      # Install the code of this commit (not the version on PyPI).
+      - name: Install pilotpy
         run: |
-          conda env create --file environment.yml
-          conda init bash
-          source ~/.bashrc
-          conda activate pilot
+          python -m pip install --upgrade pip
+          pip install ".[mudata]" pytest
 
-      - name: Install dependencies
+      - name: Check the installed package
         run: |
-          source ~/.bashrc
-          conda activate pilot
-          pip install -r docs/requirements.txt
+          cd /tmp
+          python -c "import pilotpy as pl; print(pl.__file__, pl.__version__)"
 
       - name: Run tests
-        run: |
-          source ~/.bashrc
-          conda activate pilot
-          pytest  
+        env:
+          MPLBACKEND: Agg
+        run: pytest test -v -rfE --durations=10

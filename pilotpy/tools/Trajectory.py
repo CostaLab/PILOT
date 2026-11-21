@@ -1637,8 +1637,8 @@ def cal_proportions(data):
     """
     pro=pd.DataFrame()
     pro['Gene ID']=list(data.columns)
-    pro['proportion']=0
-    pro['mean']=0
+    pro['proportion']=0.0
+    pro['mean']=0.0
     for name_genes in list(data.columns):
         if name_genes not in ['sampleID','Time_score']:
             means=data[name_genes].mean()
