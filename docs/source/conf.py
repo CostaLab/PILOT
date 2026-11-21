@@ -61,3 +61,23 @@ html_theme_options = {
 
 # -- Options for EPUB output
 epub_show_urls = 'footnote'
+
+
+# -- Tidy pandas tables in the tutorial pages
+# The tutorial pages contain tables copied from Jupyter (DataFrame.to_html).
+# Before a page is read: remove the <style scoped> block that Jupyter adds
+# (its blank lines break the table in Markdown), and shorten long numbers
+# (4.382805e-23 -> 4.383e-23). The style of the tables is in _static/custom.css.
+import re
+
+_STYLE_SCOPED = re.compile(r'<style scoped>.*?</style>\n?', re.S)
+_LONG_NUMBER = re.compile(r'<td>(-?\d+\.\d{5,}(?:e[-+]?\d+)?)</td>')
+
+
+def _tidy_tables(app, docname, source):
+    text = _STYLE_SCOPED.sub('', source[0])
+    source[0] = _LONG_NUMBER.sub(lambda m: f'<td>{float(m.group(1)):.4g}</td>', text)
+
+
+def setup(app):
+    app.connect('source-read', _tidy_tables)

@@ -34,3 +34,34 @@ div.alert-info {
   margin: 1rem 0;
 }
 div.alert-info > :last-child { margin-bottom: 0; }
+
+/* Tables from pandas in the tutorials (DataFrame.to_html): one aligned row per
+   line, no wrapping, wide tables scroll sideways instead of squeezing columns. */
+table.dataframe {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+  width: max-content;
+  border: none;
+  border-collapse: collapse;
+  font-size: .85rem;
+  margin: 1rem 0;
+}
+table.dataframe th,
+table.dataframe td {
+  padding: .3rem .7rem;
+  text-align: right;
+  white-space: nowrap;
+  vertical-align: middle;
+  border: none;
+  border-bottom: 1px solid var(--pst-color-border);
+}
+table.dataframe thead tr { text-align: right; }
+table.dataframe thead th {
+  font-weight: 600;
+  background: var(--pilot-box-bg);
+  border-bottom: 2px solid var(--pilot-box-line);
+}
+table.dataframe tbody th { font-weight: 600; color: var(--pst-color-text-muted); }
+table.dataframe tbody tr:nth-child(even) { background: rgba(127, 127, 127, .06); }
+table.dataframe tbody tr:hover { background: rgba(127, 127, 127, .14); }
