@@ -296,6 +296,9 @@ body {font-family: Arial;}
 }
 </style>
 
+```python
+pl.pl.genes_selection_analysis(adata, cell_type = 'healthy_CM', scaler_value = 0.6)
+```
 In each tab below, you can check the information for each cluster.
 
 <div class="tab button.active">
