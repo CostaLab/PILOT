@@ -1158,7 +1158,7 @@ def plot_best_matches_cell_types(target,
 
         if float(sorted_best[best_tf_name][-1]) <= 0.05:
             title =line1+"{}".format(bold_word)
-            font_props = FontProperties(weight='bold')
+            font_props = FontProperties(weight='bold') #### This is triggering findfont warnings
             ax.set_title(title, fontproperties=font_props,fontsize=fontsize)
         else:
             combined_line = "{} {}".format(line1,bold_word)

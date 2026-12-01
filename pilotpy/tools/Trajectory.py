@@ -2151,7 +2151,7 @@ def feature_to_trajectory(adata, features = 'proportions',p_val=1, param_pseudot
                'mod_rsquared_adj'], 'Cells_Importance',
               p_val = p_val, pro = None)
 
-def plot_selected_feature(adata, features=None, filter_fn=None, custom_matrix=None,nonparametric=True):
+def plot_selected_feature(adata, features=None, filter_fn=None, custom_matrix=None,nonparametric=True, width = 20, height = 5, xlim = 5, point_size = 100, color_back = 'white', fontsize = 15, alpha = 1, cmap = 'viridis'):
     """
         Plot selected features based on the provided criteria.
         
@@ -2195,10 +2195,10 @@ def plot_selected_feature(adata, features=None, filter_fn=None, custom_matrix=No
                                             min_target = min(adata.uns['features_plot'][1]['label']),
                                             max_target = max(adata.uns['features_plot'][1]['label']),
                                             num = len(seldict.keys()),
-                                            width = 20,
-                                            height = 5,
-                                            xlim = 5,
-                                            point_size = 100,
+                                            width = width, ## Fix hardcoded values for width and height to avoid issues with large numbers of features
+                                            height = height,
+                                            xlim = xlim,
+                                            point_size = point_size ,
                                             color_back = 'white',
                                             fontsize = 15,
                                             alpha = 1,
