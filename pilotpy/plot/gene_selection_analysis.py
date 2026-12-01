@@ -16,6 +16,7 @@ import matplotlib.pyplot as plt
 import anndata as ad
 from sklearn.preprocessing import StandardScaler
 import scipy.cluster.hierarchy as sch
+from scipy.spatial.distance import pdist
 import matplotlib.ticker as tick
 from scipy.stats import zscore
 from scipy.stats import norm
@@ -195,7 +196,7 @@ def cluster_genes_curves(curves: pd.DataFrame = None,
 
     try:
         # retrieve clusters using fcluster 
-        d = sch.distance.pdist(curves)
+        d = pdist(curves)
         L = sch.linkage(d, method = cluster_method, metric = cluster_metric)
         
         # scaler_value can be modified to retrieve more stringent or relaxed clusters
@@ -270,7 +271,7 @@ def plot_heatmap_curves(curves: pd.DataFrame = None,
     for label in clusters_numbers['Gene ID']:
         use_ticks.append(reordered_labels.index(label))
     
-    g.ax_heatmap.set(yticks = use_ticks, yticklabels = clusters_numbers['cluster'])
+    g.ax_heatmap.set(yticks = use_ticks, yticklabels = clusters_numbers.index)
 
     g.ax_heatmap.set_ylabel("")
     g.ax_heatmap.set_xlabel("Samples", fontsize = fontsize + 2)
@@ -687,16 +688,20 @@ def  plot_top_genes_patterns(rank_genes: pd.DataFrame,
     table = table.loc[rank_genes.index]
     
     n_px = 10
+    if len(n_clusters) == 1:
+        figsize = (n_px/3, 10 * n_px * 0.3)
+    else:
+        figsize = (len(n_clusters) * n_px * 1.5, 10 * n_px)
 
     fig, axes = plt.subplots(10, len(n_clusters), constrained_layout = True,
-                             figsize = (len(n_clusters) * n_px * 2, 10 * n_px))
+                             figsize = figsize, squeeze = False)
     
     for c in n_clusters:
         for g in range(10):
             if (rank_genes[['cluster','rank']].values == [c, g]).all(axis=1).any():
                 gene_name = rank_genes[(rank_genes[['cluster','rank']].values == [c, g]).all(axis=1)].index.values[0]
                 axes[g, c - 1].scatter(scaled_cells[time_col], scaled_cells[gene_name], c = scaled_cells[gene_name],
-                                       alpha = 0.5, cmap = points_color, s = 100 * len(n_clusters),
+                                       alpha = 0.5, cmap = points_color, s = 50 * len(n_clusters),
                                        norm = pltcolors.CenteredNorm(np.mean(scaled_cells[gene_name])))
                 
                 
