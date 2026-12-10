@@ -130,41 +130,6 @@ pl.pl.fit_principal_graph(adata, source_node = 'auto', root_status = 'control')
 
 ![png](Myocardial_infarction_files/v2_0_20_cell16_1.png)
 
-##### Clinical and technical variables on the trajectory:
-<div class="alert alert-block alert-info">
-The trajectory and the principal graph are computed from the status. To see how other information about the samples relates to the disease progression, PILOT can color the samples by any column of `adata.obs`, e.g. the batch (technical) or the percentage of mitochondrial reads. The trajectory and the principal graph (grey, with the root as a red star) stay the same.
-
-- Categorical variables (e.g. sex, batch) get one color per group.
-- Numeric variables (e.g. age, or a technical value such as the percentage of mitochondrial reads) get a color scale. Values that are given per cell are averaged per sample (`agg = 'mean'`).
-- `variable = 'pseudotime'` and `variable = 'n_cells'` (number of cells of each sample) can also be used.
-</div>
-
-```python
-pl.pl.trajectory_variable(adata, variable = 'batch')
-```
-
-![png](Myocardial_infarction_files/v2_0_20_cell18_1.png)
-
-```python
-pl.pl.trajectory_variable(adata, variable = 'percent_mt')
-```
-
-![png](Myocardial_infarction_files/v2_0_20_cell19_1.png)
-
-The same variables can be shown on the UMAP of the samples:
-
-```python
-pl.pl.umap_variable(adata, variable = 'batch')
-```
-
-![png](Myocardial_infarction_files/v2_0_20_cell21_1.png)
-
-```python
-pl.pl.umap_variable(adata, variable = 'percent_mt')
-```
-
-![png](Myocardial_infarction_files/v2_0_20_cell22_1.png)
-
 #####  Cell-type importance:
 <div class="alert alert-block alert-info">
 Next, we use a regression model to find cell types whose proportions change linearly or non-linearly with disease progression. As indicated in the paper, major hallmarks of MI progression are detected, i.e., a decrease of cardiomyocyte cells (CM) and an increase of fibroblasts and myeloid cells.

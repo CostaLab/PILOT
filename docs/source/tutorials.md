@@ -11,7 +11,7 @@ Each tutorial is a Jupyter notebook in the [Tutorial](https://github.com/CostaLa
 :link: Myocardial_infarction
 :link-type: doc
 
-The data are already processed, so PILOT starts directly. The full PILOT workflow: Wasserstein distances, trajectory, patient UMAP, clinical variables, principal graph and cell type importance.
+The data are already processed, so PILOT starts directly. The full PILOT workflow: Wasserstein distances, trajectory, patient UMAP, principal graph and cell type importance.
 
 **👉 Start here**
 :::
