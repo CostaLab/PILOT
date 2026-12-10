@@ -1,7 +1,7 @@
-### From raw data to PILOT: COVID-19 (COMBAT) blood data
+### Advanced tutorial: COVID-19 from raw counts to PILOT
 
 <div class="alert alert-block alert-info">
-<b>PILOT from scratch</b>
+<b>PILOT from scratch (advanced)</b>
 
 The other tutorials start from data that are already processed. Here we start from the raw counts and show every step:
 

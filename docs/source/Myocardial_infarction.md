@@ -1,4 +1,4 @@
-### Trajectory analysis of Myocardial Infarction using PILOT
+### Basic tutorial: Myocardial Infarction with ready-to-use data
 
 <div class="alert alert-block alert-info">
 <b>PILOT</b>
@@ -6,6 +6,8 @@
 Welcome to the PILOT Package Tutorial for scRNA Data!
 
 Here we show the whole process for applying PILOT to scRNA data using Myocardial Infarction scRNA Data, you can download the Anndata (h5ad) file from [here](https://costalab.ukaachen.de/open_data/PILOT/myocardial_infarction.h5ad), and place it in the _Datasets_ folder.
+
+The data are already processed: quality control, normalization, the cell embedding (PCA) and the cell types are done, so we can start PILOT directly. To start from raw counts, see the [advanced COVID-19 tutorial](https://pilot.readthedocs.io/en/latest/COVID_from_scratch.html).
 
 </div>
 
@@ -27,7 +29,7 @@ Use the following parameters to configure PILOT for your analysis (Setting Param
     
 - adata: Pass your loaded Anndata object to PILOT.
     
-- emb_matrix: Provide the name of the variable in the obsm level that holds the dimension reduction (PCA representation).
+- emb_matrix: Provide the name of the cell embedding in `adata.obsm`. It can be a PCA (e.g. `'X_pca'`, here `'PCA'`) or any other embedding of the cells, e.g. a batch-corrected one such as scVI (`'X_scVI'`) or Harmony (`'X_pca_harmony'`).
     
 - clusters_col: Specify the name of the column in the observation level of your Anndata that corresponds to cell types or clusters.
     

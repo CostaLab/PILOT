@@ -71,9 +71,11 @@ Questions, bugs or ideas? Please open an issue on [GitHub](https://github.com/Co
 
 ## Citation
 
-If you use PILOT, please cite:
+If you use PILOT, please cite both papers:
 
 > Joodaki, M., Shaigan, M., Parra, V. *et al.* Detection of PatIent-Level distances from single cell genomics and pathomics data with Optimal Transport (PILOT). *Molecular Systems Biology* 20, 57–74 (2024). [doi:10.1038/s44320-023-00003-8](https://link.springer.com/article/10.1038/s44320-023-00003-8)
+
+> Joodaki, M., Shaigan, M., Samiei, S. *et al.* PILOT-GM-VAE: patient-level analysis of single-cell disease atlas with optimal transport of Gaussian mixture variational autoencoders. *Briefings in Bioinformatics* 26(5), bbaf547 (2025). [doi:10.1093/bib/bbaf547](https://doi.org/10.1093/bib/bbaf547)
 
 ```
 @article{joodaki2024detection,
@@ -85,6 +87,17 @@ If you use PILOT, please cite:
   pages={57--74},
   year={2024},
   publisher={Nature Publishing Group UK London}
+}
+
+@article{joodaki2025pilot,
+  title={PILOT-GM-VAE: patient-level analysis of single-cell disease atlas with optimal transport of Gaussian mixture variational autoencoders},
+  author={Joodaki, Mehdi and Shaigan, Mina and Samiei, Samaneh and Nagai, James and Mai{\'e}, Tiago and Kuppe, Christoph and Costa, Ivan G},
+  journal={Briefings in Bioinformatics},
+  volume={26},
+  number={5},
+  pages={bbaf547},
+  year={2025},
+  publisher={Oxford University Press}
 }
 ```
 
@@ -101,8 +114,8 @@ whats_new
 :hidden:
 :caption: Tutorials
 
-Myocardial infarction <Myocardial_infarction>
-COVID-19 from raw data <COVID_from_scratch>
+Basic: Myocardial infarction (ready-to-use data) <Myocardial_infarction>
+Advanced: COVID-19 from raw counts <COVID_from_scratch>
 Distance settings <Distance_settings>
 Trajectory branches <Trajectory_branches>
 Kidney IgAN (pathomics) <Combination_Kidney_IgAN>

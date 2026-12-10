@@ -1,22 +1,22 @@
 # Tutorials
 
-Each tutorial is a Jupyter notebook in the [Tutorial](https://github.com/CostaLab/PILOT/tree/main/Tutorial) folder on GitHub. New users should start with the Myocardial infarction tutorial.
+Each tutorial is a Jupyter notebook in the [Tutorial](https://github.com/CostaLab/PILOT/tree/main/Tutorial) folder on GitHub. New users should start with the basic Myocardial infarction tutorial (ready-to-use data). The advanced COVID-19 tutorial starts from the raw counts.
 
 ## Disease trajectories
 
 ::::{grid} 1 2 2 2
 :gutter: 3
 
-:::{grid-item-card} 🫀 Myocardial infarction (scRNA-seq)
+:::{grid-item-card} 🫀 Basic: Myocardial infarction (ready-to-use data)
 :link: Myocardial_infarction
 :link-type: doc
 
-The full PILOT workflow: Wasserstein distances, trajectory, patient UMAP, clinical variables, principal graph and cell type importance.
+The data are already processed, so PILOT starts directly. The full PILOT workflow: Wasserstein distances, trajectory, patient UMAP, clinical variables, principal graph and cell type importance.
 
 **👉 Start here**
 :::
 
-:::{grid-item-card} 🦠 COVID-19 from raw data
+:::{grid-item-card} 🦠 Advanced: COVID-19 from raw counts
 :link: COVID_from_scratch
 :link-type: doc
 
@@ -38,7 +38,7 @@ How the metric, the cost between cell types and the transport method change the 
 :link: Trajectory_branches
 :link-type: doc
 
-Split the trajectory by choosing nodes of the principal graph, and find the cell types that change in each branch. Examples: Myocardial Infarction, and a lung cancer atlas with two branches (normal to COPD, normal to cancer) and the clinical variables of each branch.
+Split the trajectory by choosing nodes of the principal graph, and find the cell types that change in each branch. Example: a lung cancer atlas with two branches (normal to COPD, normal to cancer) and the clinical variables of each branch.
 
 **✨ New in 2.1.1**
 :::
