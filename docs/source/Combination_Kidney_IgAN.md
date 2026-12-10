@@ -204,7 +204,7 @@ The diffusion map creates an embedding that potentially reveals a trajectory in 
 </div>
 
 ```python
-pl.pl.fit_pricipla_graph(adata_Com, source_node = 'auto', root_status = '>60')
+pl.pl.fit_principal_graph(adata_Com, source_node = 'auto', root_status = '>60')
 ```
 
 ![png](Combination_Kidney_IgAN_files/v2_0_20_cell30_1.png)

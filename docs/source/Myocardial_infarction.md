@@ -5,7 +5,7 @@
 
 Welcome to the PILOT Package Tutorial for scRNA Data!
 
-Here we show the whole process for applying PILOT to scRNA data using Myocardial Infarction scRNA Data, you can download the Anndata (h5ad) file from [here](https://costalab.ukaachen.de/open_data/PILOT/myocardial_infarction.h5ad), and place it in the _Datasets_ folder.
+Here we show the whole process for applying PILOT to scRNA data using Myocardial Infarction scRNA Data, you can download the Anndata (h5ad) file from [here](https://costalab.ukaachen.de/open_data/PILOT/myocardial_infarction.h5ad), and place it in the _Datasets_ folder. Or download it with `adata = pl.datasets.myocardial_infarction()`.
 
 The data are already processed: quality control, normalization, the cell embedding (PCA) and the cell types are done, so we can start PILOT directly. To start from raw counts, see the [advanced COVID-19 tutorial](https://pilot.readthedocs.io/en/latest/COVID_from_scratch.html).
 
@@ -125,7 +125,7 @@ The diffusion map creates an embedding that potentially reveals a trajectory in 
 </div>
 
 ```python
-pl.pl.fit_pricipla_graph(adata, source_node = 'auto', root_status = 'control')
+pl.pl.fit_principal_graph(adata, source_node = 'auto', root_status = 'control')
 ```
 
 ![png](Myocardial_infarction_files/v2_0_20_cell16_1.png)

@@ -4,3 +4,4 @@ __credits__ = 'Institute for Computational Genomics'
 
 from . import tl
 from . import pl
+from . import datasets

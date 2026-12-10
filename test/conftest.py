@@ -78,7 +78,7 @@ def run_trajectory(adata):
     """Distances, trajectory, principal graph and pseudotime (root: control)."""
     run_distances(adata)
     pl.pl.trajectory(adata, show=False)
-    pl.pl.fit_pricipla_graph(adata, source_node='auto', root_status='control', show=False)
+    pl.pl.fit_principal_graph(adata, source_node='auto', root_status='control', show=False)
     return adata
 
 

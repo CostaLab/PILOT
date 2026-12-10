@@ -21,7 +21,7 @@ distances again.
 import numpy as np
 import pandas as pd
 
-__all__ = ['sample_adata', 'to_mudata', 'from_mudata', 'get_modality']
+__all__ = ['sample_adata', 'to_mudata', 'from_mudata', 'get_modality', 'sample_values_to_cells']
 
 #: PILOT keys of ``adata.uns`` that are moved to the 'samples' modality.
 PILOT_UNS_KEYS = ('data', 'annot', 'proportions', 'cost', 'EMD', 'EMD_df', 'real_labels',
@@ -194,6 +194,63 @@ def sample_adata(adata):
         pilot['cell_importance'] = pd.DataFrame(rows)
     samples.uns['pilot'] = pilot
     return samples
+
+
+def sample_values_to_cells(adata, keys=None, prefix='pilot_'):
+    """
+    Copy patient-level PILOT results to the cells of each patient.
+
+    Every cell gets the value of its sample (patient), e.g. the pseudotime of
+    the patient. Then the usual cell-level plots of scanpy or muon can show
+    the PILOT results, e.g. ``sc.pl.umap(adata, color='pilot_pseudotime')``
+    or ``sc.pl.violin(adata, keys='pilot_pseudotime', groupby='cell_type')``.
+
+    Parameters
+    ----------
+    adata : AnnData
+        AnnData object after ``pl.tl.wasserstein_distance`` (and optionally
+        the trajectory, principal graph and clustering).
+    keys : list of str, optional
+        Columns of the sample table to copy (see ``pl.tl.sample_adata``), e.g.
+        'pseudotime', 'graph_node', 'cluster', 'trajectory_order',
+        'in_branch'. By default all of them that are available.
+    prefix : str, optional
+        Prefix of the new columns in ``adata.obs``, by default ``'pilot_'``.
+
+    Returns
+    -------
+    list of str
+        Names of the new columns in ``adata.obs``.
+
+    Example
+    -------
+    >>> pl.tl.sample_values_to_cells(adata, keys=['pseudotime'])
+    >>> sc.pl.umap(adata, color='pilot_pseudotime', cmap='RdBu_r')
+    """
+    if 'EMD' not in adata.uns:
+        raise ValueError("No PILOT results found. Run pl.tl.wasserstein_distance(adata, ...) first.")
+    sample_col = adata.uns['wasserstein_params']['sample_col']
+    table = sample_adata(adata).obs
+    available = [c for c in ('pseudotime', 'trajectory_order', 'graph_node', 'cluster', 'in_branch')
+                 if c in table.columns]
+    if keys is None:
+        keys = available
+    elif isinstance(keys, str):
+        keys = [keys]
+    missing = [k for k in keys if k not in table.columns]
+    if missing:
+        raise ValueError(f"{missing} not found in the sample table. Available: {list(table.columns)}. "
+                         "Some values need the next PILOT steps first (e.g. 'pseudotime' needs "
+                         "pl.pl.trajectory, 'graph_node' needs pl.pl.fit_principal_graph).")
+    samples = adata.obs[sample_col].astype(str)
+    added = []
+    for key in keys:
+        values = samples.map(table[key])
+        if key in ('graph_node', 'cluster') or values.dtype == object:
+            values = values.astype(str).where(values.notna()).astype('category')
+        adata.obs[prefix + key] = values.values
+        added.append(prefix + key)
+    return added
 
 
 def to_mudata(adata, include_cells=True, cells_key='cells', samples_key='samples', path=None):

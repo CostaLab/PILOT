@@ -1,5 +1,12 @@
 # What's new
 
+## Next version (not released yet)
+
+- **Tutorial data in one line:** `pl.datasets.myocardial_infarction()` (also `kidney()`, `pdac()`, `kidney_igan_glomeruli()`, `kidney_igan_tubuli()`) downloads the data once into `Datasets/` and returns the AnnData.
+- **Plots like in muon and scanpy:** `pl.tl.sample_values_to_cells` copies patient values (pseudotime, graph node, cluster) to the cells, e.g. to color the cell UMAP by the pseudotime of the patients. See the [MuData tutorial](MuData.md).
+- **Correct name:** `pl.pl.fit_principal_graph` (the old name `pl.pl.fit_pricipla_graph` still works).
+- PILOT now needs Python 3.10 or newer, and is packaged with `pyproject.toml`.
+
 ## Version 2.1.2
 
 **Clinical and technical variables, automatically.**

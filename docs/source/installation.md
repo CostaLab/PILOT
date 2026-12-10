@@ -2,7 +2,7 @@
 
 ## Install PILOT
 
-PILOT needs Python 3.9 or newer. We recommend a new conda environment:
+PILOT needs Python 3.10 or newer. We recommend a new conda environment:
 
 ```bash
 conda create -n pilot python=3.11
@@ -35,7 +35,13 @@ cd PILOT/Tutorial
 
 ## Data
 
-Each tutorial says which data it uses and where to download it. Place the files in the `Tutorial/Datasets` folder. All data sets used in the PILOT paper are on Zenodo: [Part 1](https://zenodo.org/records/8370081) and [Part 2](https://zenodo.org/records/7957118).
+Each tutorial says which data it uses and where to download it. Place the files in the `Tutorial/Datasets` folder, or let PILOT download them (once) into `Datasets/`:
+
+```python
+adata = pl.datasets.myocardial_infarction()   # also: kidney(), pdac(), kidney_igan_glomeruli(), kidney_igan_tubuli()
+```
+
+All data sets used in the PILOT paper are on Zenodo: [Part 1](https://zenodo.org/records/8370081) and [Part 2](https://zenodo.org/records/7957118).
 
 ## Import
 
@@ -45,3 +51,4 @@ import pilotpy as pl
 
 - `pl.tl`: tools (calculations), e.g. `pl.tl.wasserstein_distance`.
 - `pl.pl`: plots, e.g. `pl.pl.trajectory`.
+- `pl.datasets`: the data of the tutorials, e.g. `pl.datasets.myocardial_infarction()`.

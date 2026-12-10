@@ -100,3 +100,11 @@ def test_plots_run(adata_traj):
     pl.pl.heatmap_proportions(adata_traj, show=False)
     pl.tl.umap_calculation(adata_traj)
     assert np.asarray(adata_traj.uns['umap_samples']).shape == (N_SAMPLES, 2)
+
+
+def test_fit_principal_graph_name():
+    """The correct name works, the old misspelled name still works, and the
+    plot function does not hide pl.tl.fit_principal_graph."""
+    assert pl.pl.fit_principal_graph is pl.pl.fit_pricipla_graph
+    assert pl.tl.fit_principal_graph is not pl.pl.fit_principal_graph
+    assert pl.tl.fit_principal_graph.__module__.endswith('Trajectory')

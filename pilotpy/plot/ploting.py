@@ -382,7 +382,7 @@ def _compute_trajectory(adata, n_evecs=2, epsilon=1, alpha=0.5, knn=None,
     _drop_keys(adata, ['principal_graph', 'principal_graph_params', 'pseudotime',
                        'root_node', 'branch'])
     if had_graph and verbose:
-        print("The trajectory changed. Run pl.pl.fit_pricipla_graph(adata, ...) again "
+        print("The trajectory changed. Run pl.pl.fit_principal_graph(adata, ...) again "
               "to update the pseudotime.")
     return embedding
 
@@ -502,7 +502,7 @@ def _auto_root_node(adata, root_status=None):
 def _compute_pseudotime(adata, source_node='auto', root_status=None, verbose=True):
     """Compute the pseudotime of each sample along the principal graph."""
     if 'principal_graph' not in adata.uns:
-        raise ValueError("No principal graph found. Run pl.pl.fit_pricipla_graph(adata) first.")
+        raise ValueError("No principal graph found. Run pl.pl.fit_principal_graph(adata) first.")
     graph = adata.uns['principal_graph']
     n_nodes = np.asarray(graph['NodePositions']).shape[0]
     if isinstance(source_node, str):
@@ -637,7 +637,7 @@ def trajectory(adata,
         Colors of the groups. A list is used in the legend order, a dict maps
         each group to a color. If None (default), colors are chosen
         automatically from the number of groups. The colors are remembered and
-        reused by ``pl.pl.umap_samples`` and ``pl.pl.fit_pricipla_graph``.
+        reused by ``pl.pl.umap_samples`` and ``pl.pl.fit_principal_graph``.
     location_labels : str, optional
         Legend position, any matplotlib ``loc`` value, by default 'best'.
     figsize : tuple, optional
@@ -997,7 +997,7 @@ def _variable_values(adata, variable, agg='mean'):
     keys = [str(x) for x in order]
     if variable == 'pseudotime':
         if 'pseudotime' not in adata.uns:
-            raise ValueError("No pseudotime found. Run pl.pl.fit_pricipla_graph(adata) first.")
+            raise ValueError("No pseudotime found. Run pl.pl.fit_principal_graph(adata) first.")
         return pd.Series(np.asarray(adata.uns['pseudotime'], dtype=float), index=keys)
     if variable == 'n_cells':
         counts = adata.uns['annot'].iloc[:, 1].astype(str).value_counts()
@@ -1203,7 +1203,7 @@ def trajectory_variable(adata,
 
     The trajectory and the principal graph are not changed: they stay the
     ones computed from the status (``pl.pl.trajectory`` and
-    ``pl.pl.fit_pricipla_graph``). Only the colors of the samples change.
+    ``pl.pl.fit_principal_graph``). Only the colors of the samples change.
     Categorical variables (e.g. sex, batch) get one color per group, numeric
     variables (e.g. age, eGFR, % mitochondrial reads) a color scale.
 
@@ -1956,7 +1956,7 @@ def heatmap_proportions(adata, figsize=None, col_cluster=True, row_cluster=False
     Parameters
     ----------
     adata : AnnData
-        AnnData object after ``pl.pl.fit_pricipla_graph``.
+        AnnData object after ``pl.pl.fit_principal_graph``.
     figsize : tuple, optional
         Figure size in inches. If None, it grows with the data.
     col_cluster : bool, optional
@@ -1976,7 +1976,7 @@ def heatmap_proportions(adata, figsize=None, col_cluster=True, row_cluster=False
         Whether to show the plot, by default True.
     """
     if 'pseudotime' not in adata.uns:
-        raise ValueError("No pseudotime found. Run pl.pl.fit_pricipla_graph(adata) first.")
+        raise ValueError("No pseudotime found. Run pl.pl.fit_principal_graph(adata) first.")
     order = _sample_order(adata)
     cell_types = adata.uns['annot']['cell_type'].unique()
     props = pd.DataFrame.from_dict(adata.uns['proportions']).T

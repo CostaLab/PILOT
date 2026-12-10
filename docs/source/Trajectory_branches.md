@@ -70,7 +70,7 @@ Note: the node numbers can change when the graph is fitted again (e.g. in a new 
 </div>
 
 ```python
-pl.pl.fit_pricipla_graph(adata_lung, source_node = 'auto', root_status = 'normal')
+pl.pl.fit_principal_graph(adata_lung, source_node = 'auto', root_status = 'normal')
 ```
 
 ```

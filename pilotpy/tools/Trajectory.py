@@ -1149,7 +1149,7 @@ def cell_importance_calculation(adata, p_val=1, x_axis='order', save_report=True
     Parameters
     ----------
     adata : AnnData
-        AnnData object after ``pl.pl.fit_pricipla_graph``.
+        AnnData object after ``pl.pl.fit_principal_graph``.
     p_val : float, optional
         Keep only the cell types whose model has an adjusted p-value below
         this value, by default 1 (keep all).
@@ -1172,7 +1172,7 @@ def cell_importance_calculation(adata, p_val=1, x_axis='order', save_report=True
     if x_axis not in ('order', 'pseudotime'):
         raise ValueError("x_axis must be 'order' or 'pseudotime'.")
     if 'pseudotime' not in adata.uns:
-        raise ValueError("No pseudotime found. Run pl.pl.fit_pricipla_graph(adata) first.")
+        raise ValueError("No pseudotime found. Run pl.pl.fit_principal_graph(adata) first.")
     path = path_to_results
     annot = adata.uns['annot']
     bins = adata.uns['proportions']
@@ -1181,7 +1181,7 @@ def cell_importance_calculation(adata, p_val=1, x_axis='order', save_report=True
     pseudotime = np.asarray(adata.uns['pseudotime'], dtype=float)
     if len(pseudotime) != len(samples):
         raise ValueError(f"{len(pseudotime)} pseudotime values vs {len(samples)} samples. "
-                         "Run pl.pl.trajectory and pl.pl.fit_pricipla_graph again.")
+                         "Run pl.pl.trajectory and pl.pl.fit_principal_graph again.")
 
     props = pd.DataFrame.from_dict(bins).T
     props.columns = cell_types
@@ -1261,7 +1261,7 @@ def cell_importance(adata,
     Parameters
     ----------
     adata : AnnData
-        AnnData object after ``pl.pl.fit_pricipla_graph``.
+        AnnData object after ``pl.pl.fit_principal_graph``.
     width, height : float, optional
         Size in inches of the cell type figure. If None (default), it follows
         the number of cell types, so the panels are not squeezed.

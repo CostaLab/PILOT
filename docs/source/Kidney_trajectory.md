@@ -101,7 +101,7 @@ The diffusion map creates an embedding that potentially reveals a trajectory in 
 </div>
 
 ```python
-pl.pl.fit_pricipla_graph(adata, source_node = 'auto', root_status = 'normal')
+pl.pl.fit_principal_graph(adata, source_node = 'auto', root_status = 'normal')
 ```
 
 ```

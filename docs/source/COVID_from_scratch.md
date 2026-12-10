@@ -491,7 +491,7 @@ The principal graph orders the samples along the trajectory, starting at the hea
 </div>
 
 ```python
-pl.pl.fit_pricipla_graph(adata, source_node = 'auto', root_status = 'HV')
+pl.pl.fit_principal_graph(adata, source_node = 'auto', root_status = 'HV')
 ```
 
 ```
@@ -1052,7 +1052,7 @@ pl.pl.umap_samples(adata)
 ![png](COVID_from_scratch_files/cell52_1.png)
 
 ```python
-pl.pl.fit_pricipla_graph(adata, source_node = 'auto', root_status = 'HV')
+pl.pl.fit_principal_graph(adata, source_node = 'auto', root_status = 'HV')
 ```
 
 ```

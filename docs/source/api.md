@@ -78,6 +78,7 @@ import pilotpy
    tl.sample_adata
    tl.to_mudata
    tl.from_mudata
+   tl.sample_values_to_cells
 ```
 ## plot: `pl`
 
@@ -107,16 +108,40 @@ import pilotpy
    pl.clustering_emd
    pl.cluster_associations
    pl.plot_trajectory_continuous
-   pl.fit_pricipla_graph
+   pl.fit_principal_graph
    pl.principal_graph
    pl.heatmap_proportions
    pl.cell_importance_grid
    pl.cell_importance_plot
    pl.go_enrichment
    pl.exploring_specific_genes
+   pl.genes_selection_analysis
    pl.genes_selection_heatmap
    pl.plot_hallmark_genes_clusters
    pl.plot_gene_list_pattern
   
 ```
 
+## data sets: `datasets`
+
+The data of the tutorials, downloaded once into `Datasets/`:
+
+```
+adata = pilotpy.datasets.myocardial_infarction()
+```
+
+```{eval-rst}
+.. currentmodule:: pilotpy
+```
+
+```{eval-rst}
+.. autosummary::
+   :toctree: generated/
+
+   datasets.myocardial_infarction
+   datasets.kidney
+   datasets.pdac
+   datasets.kidney_igan_glomeruli
+   datasets.kidney_igan_tubuli
+   datasets.download
+```

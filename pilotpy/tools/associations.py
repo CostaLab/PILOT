@@ -308,7 +308,7 @@ def _trajectory_position(adata):
     if 'pseudotime' in adata.uns:
         return pd.Series(np.asarray(adata.uns['pseudotime'], dtype=float),
                          index=[str(s) for s in _sample_order(adata)])
-    raise ValueError("No trajectory found. Run pl.pl.fit_pricipla_graph(adata) (pseudotime) "
+    raise ValueError("No trajectory found. Run pl.pl.fit_principal_graph(adata) (pseudotime) "
                      "or pl.tl.cell_importance(adata) first.")
 
 
@@ -344,7 +344,7 @@ def correlation_with_trajectory(adata,
     Parameters
     ----------
     adata : AnnData
-        AnnData object after ``pl.pl.fit_pricipla_graph`` or
+        AnnData object after ``pl.pl.fit_principal_graph`` or
         ``pl.tl.cell_importance``.
     sample_col : str, optional
         Column with the samples; default: the one of ``wasserstein_distance``.

@@ -39,3 +39,16 @@ def test_mudata_input_gives_same_distances():
     pl.tl.wasserstein_distance(mdata, emb_matrix='X_pca', clusters_col='cell_type',
                                sample_col='sampleID', status='status', modality='rna')
     assert np.allclose(mdata['rna'].uns['EMD'], adata.uns['EMD'])
+
+
+def test_sample_values_to_cells(adata_traj):
+    added = pl.tl.sample_values_to_cells(adata_traj, keys=['pseudotime', 'graph_node'])
+    assert added == ['pilot_pseudotime', 'pilot_graph_node']
+    table = pl.tl.sample_adata(adata_traj).obs
+    sample = adata_traj.obs['sampleID'].astype(str)
+    # every cell has the value of its sample
+    assert np.allclose(adata_traj.obs['pilot_pseudotime'].values,
+                       table.loc[sample, 'pseudotime'].values)
+    assert adata_traj.obs['pilot_graph_node'].dtype.name == 'category'
+    with pytest.raises(ValueError, match='not found'):
+        pl.tl.sample_values_to_cells(adata_traj, keys=['missing'])
