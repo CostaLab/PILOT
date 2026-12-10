@@ -13,12 +13,16 @@ import pilotpy as pl
 from conftest import N_SAMPLES, make_adata, run_distances, sample_time
 
 
-def test_version_matches_setup():
-    setup = Path(__file__).resolve().parents[1] / 'setup.py'
-    if not setup.exists():
-        pytest.skip('setup.py not found (tests run outside the repository)')
-    version = re.search(r"version='([^']+)'", setup.read_text()).group(1)
-    assert pl.__version__ == version
+def test_version_is_the_same_everywhere():
+    """The version in the package, the docs and CITATION.cff must be the same."""
+    root = Path(__file__).resolve().parents[1]
+    files = {'docs/source/conf.py': r"release = '([^']+)'",
+             'CITATION.cff': r"(?m)^version: (\S+)"}
+    if not (root / 'CITATION.cff').exists():
+        pytest.skip('repository files not found (tests run outside the repository)')
+    for name, pattern in files.items():
+        version = re.search(pattern, (root / name).read_text(encoding='utf-8')).group(1)
+        assert pl.__version__ == version, name
 
 
 def test_distance_matrix_is_a_distance(adata):

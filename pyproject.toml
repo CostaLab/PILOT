@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pilotpy"
+dynamic = ["version"]
+description = "PatIent Level analysis with Optimal Transport (PILOT)"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Mehdi Joodaki", email = "judakimehdi@gmail.com" },
+    { name = "Mina Shaigan" },
+]
+requires-python = ">=3.10"
+keywords = ["single-cell", "pathomics", "optimal transport", "Wasserstein distance", "trajectory"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+    "cycler",
+    "joypy",
+    "leidenalg",
+    "numpy",
+    "matplotlib",
+    "pandas",
+    "plotly",
+    "plotnine",
+    "pot",
+    "pydeseq2",
+    "pydiffmap",
+    "scanpy",
+    "scikit-learn",
+    "scikit-network",
+    "scipy",
+    "seaborn",
+    "shap",
+    "statsmodels",
+    "elpigraph-python",
+    "adjusttext",
+    "gprofiler-official",
+    "gseapy",
+    "anndata",
+    "umap-learn",
+]
+
+[project.optional-dependencies]
+mudata = ["mudata"]
+test = ["pytest", "mudata"]
+docs = ["myst-parser", "nbsphinx", "sphinx", "sphinx-book-theme", "sphinx-design"]
+
+[project.urls]
+Homepage = "https://github.com/CostaLab/PILOT"
+Documentation = "https://pilot.readthedocs.io"
+Issues = "https://github.com/CostaLab/PILOT/issues"
+Paper = "https://doi.org/10.1038/s44320-023-00003-8"
+
+[tool.setuptools.dynamic]
+version = { attr = "pilotpy.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["pilotpy*"]
+
+[tool.pytest.ini_options]
+testpaths = ["test"]

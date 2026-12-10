@@ -1,0 +1,77 @@
+cff-version: 1.2.0
+message: "If you use PILOT, please cite both papers below."
+title: "PILOT: PatIent-Level analysis with Optimal Transport"
+type: software
+authors:
+  - family-names: Joodaki
+    given-names: Mehdi
+  - family-names: Shaigan
+    given-names: Mina
+  - family-names: Costa
+    given-names: Ivan G.
+repository-code: "https://github.com/CostaLab/PILOT"
+url: "https://pilot.readthedocs.io"
+license: MIT
+version: 2.1.2
+keywords:
+  - single-cell
+  - pathomics
+  - optimal transport
+  - Wasserstein distance
+  - disease trajectory
+preferred-citation:
+  type: article
+  title: "Detection of PatIent-Level distances from single cell genomics and pathomics data with Optimal Transport (PILOT)"
+  authors:
+    - family-names: Joodaki
+      given-names: Mehdi
+    - family-names: Shaigan
+      given-names: Mina
+    - family-names: Parra
+      given-names: Victor
+    - family-names: Bülow
+      given-names: Roman D.
+    - family-names: Kuppe
+      given-names: Christoph
+    - family-names: Hölscher
+      given-names: David L.
+    - family-names: Cheng
+      given-names: Mingbo
+    - family-names: Nagai
+      given-names: James S.
+    - family-names: Goedertier
+      given-names: Michaël
+    - family-names: Bouteldja
+      given-names: Nassim
+    - name: "others"
+  journal: "Molecular Systems Biology"
+  volume: 20
+  issue: 2
+  start: 57
+  end: 74
+  year: 2024
+  doi: "10.1038/s44320-023-00003-8"
+references:
+  - type: article
+    title: "PILOT-GM-VAE: patient-level analysis of single-cell disease atlas with optimal transport of Gaussian mixture variational autoencoders"
+    authors:
+      - family-names: Joodaki
+        given-names: Mehdi
+      - family-names: Shaigan
+        given-names: Mina
+      - family-names: Samiei
+        given-names: Samaneh
+      - family-names: Nagai
+        given-names: James
+      - family-names: Maié
+        given-names: Tiago
+      - family-names: Kuppe
+        given-names: Christoph
+      - family-names: Costa
+        given-names: Ivan G.
+    journal: "Briefings in Bioinformatics"
+    volume: 26
+    issue: 5
+    start: bbaf547
+    year: 2025
+    doi: "10.1093/bib/bbaf547"

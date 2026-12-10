@@ -1,5 +1,12 @@
 # PILOT  <img src="img/logo.png" align="right" width="300" />  [[Paper](https://link.springer.com/article/10.1038/s44320-023-00003-8)]
 
+[![PyPI version](https://img.shields.io/pypi/v/pilotpy.svg)](https://pypi.org/project/pilotpy/)
+[![Python versions](https://img.shields.io/pypi/pyversions/pilotpy.svg)](https://pypi.org/project/pilotpy/)
+[![Tests](https://github.com/CostaLab/PILOT/actions/workflows/test.yml/badge.svg)](https://github.com/CostaLab/PILOT/actions/workflows/test.yml)
+[![Documentation](https://readthedocs.org/projects/pilot/badge/?version=latest)](https://pilot.readthedocs.io/en/latest/)
+[![Downloads](https://static.pepy.tech/badge/pilotpy)](https://pepy.tech/project/pilotpy)
+[![Paper](https://img.shields.io/badge/paper-Mol%20Syst%20Biol%202024-blue)](https://doi.org/10.1038/s44320-023-00003-8)
+[![Paper](https://img.shields.io/badge/paper-Brief%20Bioinform%202025-blue)](https://doi.org/10.1093/bib/bbaf547)
 [![GitHub license](https://img.shields.io/github/license/CostaLab/PILOT.svg)](https://github.com/CostaLab/PILOT?tab=MIT-1-ov-file#MIT-1-ov-file)
 
 Although clinical applications represent the next challenge in single-cell genomics and digital pathology, we still lack computational methods to analyze single-cell or pathomics data to find sample-level trajectories or clusters associated with diseases. This remains challenging as single-cell/pathomics data are multi-scale, i.e., a sample is represented by clusters of cells/structures, and samples cannot be easily compared with each other. Here we propose PatIent Level analysis with Optimal Transport (PILOT). PILOT uses optimal transport to compute the Wasserstein distance between two individual single-cell samples. This allows us to perform unsupervised analysis at the sample level and uncover trajectories or cellular clusters associated with disease progression. We evaluate PILOT and competing approaches in single-cell genomics or pathomics studies involving various human diseases with up to 600 samples/patients and millions of cells or tissue structures. Our results demonstrate that PILOT detects disease-associated samples from large and complex single-cell or pathomics data. Moreover, PILOT provides a statistical approach to find changes in cell populations, gene expression, and tissue structures related to the trajectories or clusters supporting interpretation of predictions.

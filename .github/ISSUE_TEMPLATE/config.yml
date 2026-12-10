@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation and tutorials
+    url: https://pilot.readthedocs.io
+    about: Many questions are answered in the tutorials.

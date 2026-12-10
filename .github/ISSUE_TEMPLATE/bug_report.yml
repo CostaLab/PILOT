@@ -1,0 +1,30 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you run, what did you expect and what did you get?
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Code to reproduce
+      description: The smallest code that shows the problem.
+      render: python
+  - type: textarea
+    id: error
+    attributes:
+      label: Full error message
+      render: text
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: Output of `python -c "import pilotpy, scanpy, anndata, pandas, numpy, sys; print(sys.version); print(pilotpy.__version__, scanpy.__version__, anndata.__version__, pandas.__version__, numpy.__version__)"`
+      render: text
+    validations:
+      required: true
